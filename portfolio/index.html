@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="João Victor, Full Stack Developer. Desenvolvimento de sites, sistemas web e aplicações personalizadas para empresas e empreendedores." data-i18n-attr="content:meta.description">
+  <meta name="theme-color" content="#06090D">
+  <title data-i18n="meta.title">João Victor — Full Stack Developer | Soluções Digitais</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Marca que o JS está ativo (habilita as animações de entrada sem esconder conteúdo quando o JS falha) -->
+  <script>document.documentElement.classList.add('js');</script>
+  <!-- Traduções (o português é o texto deste HTML; as outras línguas ficam em js/i18n/) -->
+  <script src="js/i18n/en.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- =========================================================
+       SPRITE DE ÍCONES DE INTERFACE
+       ========================================================= -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></g></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></g></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></g></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></g></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M10 14 20 4"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></g></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></g></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></g></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 4-4 16"/></g></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></g></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><path d="M7 8h6"/></g></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></g></symbol>
+    <symbol id="i-workflow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/><path d="m15 12 2 2 2-2"/></g></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 8.5 4.75v9.5L12 21.5l-8.5-4.75v-9.5z"/><path d="m3.5 7.25 8.5 4.75 8.5-4.75"/><path d="M12 12v9.5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></g></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></g></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></g></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.96 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></symbol>
+  </svg>
+
+  <!-- Iluminação ambiente fixa ao fundo -->
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient__orb ambient__orb--1"></span>
+    <span class="ambient__orb ambient__orb--2"></span>
+    <span class="ambient__orb ambient__orb--3"></span>
+  </div>
+
+  <a class="skip-link" href="#conteudo" data-i18n="a11y.skip">Pular para o conteúdo</a>
+
+  <div class="page">
+
+    <!-- =========================================================
+         A. CABEÇALHO / MENU
+         ========================================================= -->
+    <header class="header" id="header">
+      <nav class="nav" aria-label="Navegação principal" data-i18n-attr="aria-label:a11y.mainNav">
+        <a class="logo" href="#inicio" aria-label="João Victor — início" data-i18n-attr="aria-label:a11y.logo">
+          <span class="logo__mark" aria-hidden="true">JV</span>
+          <span class="logo__text"><span class="logo__accent">João</span> Victor</span>
+        </a>
+
+        <ul class="nav__menu" id="nav-menu">
+          <li><a class="nav__link is-active" href="#inicio" data-section="inicio" aria-current="true" data-i18n="nav.home">Início</a></li>
+          <li><a class="nav__link" href="#sobre" data-i18n="nav.about">Sobre</a></li>
+          <li><a class="nav__link" href="#servicos" data-section="servicos" data-i18n="nav.services">Serviços</a></li>
+          <li><a class="nav__link" href="#projetos" data-section="projetos" data-i18n="nav.projects">Projetos</a></li>
+          <li><a class="nav__link" href="#contato" data-section="contato" data-i18n="nav.contact">Contato</a></li>
+          <li class="nav__menu-cta">
+            <a class="btn btn--outline btn--block" href="#contato">
+              <span data-i18n="cta.start">Comece seu projeto</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Seletor de idioma: o EN é ativado quando js/i18n/en.js tiver traduções -->
+        <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:a11y.language">
+          <button class="lang__btn" type="button" data-lang="pt-BR" aria-pressed="true">PT</button>
+          <button class="lang__btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button class="nav__toggle" id="nav-toggle" type="button" aria-controls="nav-menu" aria-expanded="false" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+
+      <a class="btn btn--outline header__cta" href="#contato">
+        <span data-i18n="cta.start">Comece seu projeto</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+      </a>
+    </header>
+
+    <main id="conteudo">
+
+      <!-- =========================================================
+           B. HERO
+           ========================================================= -->
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="hero__bg" aria-hidden="true">
+          <span class="hero__beams"></span>
+          <span class="hero__haze"></span>
+          <div class="hero__particles" id="hero-particles"></div>
+        </div>
+
+        <!-- Coluna esquerda -->
+        <div class="hero__content">
+          <span class="badge reveal">
+            <svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg>
+            <span data-i18n="hero.badge">Desenvolvimento de soluções digitais</span>
+          </span>
+
+          <p class="hero__greeting reveal" style="--d:.08s" data-i18n="hero.greeting">Olá, eu sou</p>
+          <h1 class="hero__name reveal" id="hero-title" style="--d:.16s">
+            João Victor<span class="hero__caret" aria-hidden="true"></span>
+          </h1>
+          <p class="hero__role reveal" style="--d:.24s">Full Stack Developer</p>
+          <p class="hero__tagline reveal" style="--d:.28s" data-i18n="hero.tagline">Transformando ideias em <span>soluções digitais.</span></p>
+
+          <p class="hero__text reveal" style="--d:.32s" data-i18n="hero.text">
+            Desenvolvimento de sites, sistemas web e aplicações personalizadas para empresas e
+            empreendedores que querem crescer através da tecnologia.
+          </p>
+
+          <div class="hero__actions reveal" style="--d:.4s">
+            <a class="btn btn--primary" href="#projetos">
+              <span data-i18n="hero.ctaProjects">Conheça meus projetos</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#contato">
+              <span data-i18n="cta.quote">Solicitar orçamento</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+            </a>
+          </div>
+
+          <a class="scroll-down reveal" href="#servicos" style="--d:.5s">
+            <span class="scroll-down__mouse" aria-hidden="true"><span></span></span>
+            <span data-i18n="hero.scroll">Role para baixo</span>
+          </a>
+        </div>
+
+        <!-- Centro: fotografia profissional
+             Para usar a foto real, salve o arquivo em assets/images/joao-victor.png
+             (PNG com fundo transparente fica melhor). O JS carrega automaticamente. -->
+        <figure class="hero__photo" data-photo-src="assets/images/joao-victor.png">
+          <div class="hero__photo-placeholder">
+            <svg class="hero__silhouette" viewBox="0 0 400 480" aria-hidden="true">
+              <defs>
+                <linearGradient id="silFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#1E6CF4" stop-opacity=".2"/>
+                  <stop offset=".65" stop-color="#1E6CF4" stop-opacity=".07"/>
+                  <stop offset="1" stop-color="#1E6CF4" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="silStroke" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#1E6CF4" stop-opacity=".95"/>
+                  <stop offset=".75" stop-color="#1E6CF4" stop-opacity=".25"/>
+                  <stop offset="1" stop-color="#1E6CF4" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M200 64c-47 0-80 35-80 84 0 33 14 60 35 76v24c0 9-5 16-14 19l-64 24C36 307 16 338 16 375v105h368V375c0-37-20-68-61-84l-64-24c-9-3-14-10-14-19v-24c21-16 35-43 35-76 0-49-33-84-80-84z"
+                    fill="url(#silFill)" stroke="url(#silStroke)" stroke-width="1.5"/>
+            </svg>
+            <figcaption class="hero__photo-label">
+              <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
+              <span data-i18n="hero.photo">Espaço reservado para a fotografia profissional</span>
+            </figcaption>
+          </div>
+        </figure>
+
+        <!-- Coluna direita: diferenciais e redes -->
+        <aside class="hero__side" id="sobre" aria-label="Como eu trabalho" data-i18n-attr="aria-label:about.aria">
+          <ul class="stats glass reveal" style="--d:.2s">
+            <li class="stats__item">
+              <span class="stats__icon"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></span>
+              <span><strong class="stats__value" data-i18n="about.direct.title">Atendimento direto</strong><span class="stats__label" data-i18n="about.direct.text">Do primeiro contato à entrega</span></span>
+            </li>
+            <li class="stats__item">
+              <span class="stats__icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+              <span><strong class="stats__value">Full Stack</strong><span class="stats__label" data-i18n="about.fullstack.text">Do front-end ao banco de dados</span></span>
+            </li>
+            <li class="stats__item">
+              <span class="stats__icon"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg></span>
+              <span><strong class="stats__value" data-i18n="about.custom.title">Sob medida</strong><span class="stats__label" data-i18n="about.custom.text">Soluções pensadas para cada negócio</span></span>
+            </li>
+            <li class="stats__item">
+              <span class="stats__icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+              <span><strong class="stats__value">PT · EN</strong><span class="stats__label" data-i18n="about.markets.text">Brasil, Irlanda e mercado internacional</span></span>
+            </li>
+          </ul>
+
+          <!-- Redes sociais: troque href="#" pelos perfis reais e remova data-placeholder-link -->
+          <ul class="socials reveal" style="--d:.3s" aria-label="Redes sociais" data-i18n-attr="aria-label:a11y.socials">
+            <li><a class="social" href="#" data-placeholder-link aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+            <li><a class="social" href="#" data-placeholder-link aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+            <li><a class="social" href="#" data-placeholder-link aria-label="X (Twitter)"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></a></li>
+            <li><a class="social" href="#" data-placeholder-link aria-label="Site" data-i18n-attr="aria-label:a11y.website"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></a></li>
+          </ul>
+        </aside>
+
+        <!-- Notebook ilustrativo (CSS 3D) -->
+        <div class="hero__laptop" aria-hidden="true">
+          <div class="laptop" id="laptop">
+            <div class="laptop__rig">
+              <div class="laptop__screen">
+                <div class="laptop__display">
+                  <div class="editor">
+                    <div class="editor__bar"><i></i><i></i><i></i><span class="editor__tab"></span><span class="editor__tab editor__tab--muted"></span></div>
+                    <div class="editor__body">
+                      <div class="editor__tree">
+                        <span style="--w:70%"></span><span style="--w:55%" class="is-active"></span><span style="--w:62%"></span><span style="--w:48%"></span><span style="--w:66%"></span><span style="--w:40%"></span><span style="--w:58%"></span><span style="--w:52%"></span>
+                      </div>
+                      <div class="editor__code" id="editor-code"></div>
+                      <div class="editor__visual">
+                        <svg class="poly" id="poly" viewBox="-100 -100 200 200"></svg>
+                      </div>
+                    </div>
+                    <div class="editor__status"><span></span><span></span><span></span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="laptop__base">
+                <div class="laptop__keys"></div>
+                <div class="laptop__pad"></div>
+              </div>
+            </div>
+            <div class="laptop__glow"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           C. SERVIÇOS
+           O botão de cada card leva ao formulário já com o tipo de projeto selecionado
+           (data-service deve corresponder a um <option value> do campo "Tipo de projeto").
+           ========================================================= -->
+      <section class="panel" id="servicos" aria-labelledby="services-title">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow reveal"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span data-i18n="services.eyebrow">O que eu faço</span></span>
+            <h2 class="section-title reveal" id="services-title" style="--d:.06s" data-i18n="services.title">Serviços</h2>
+          </div>
+          <a class="link-arrow reveal" href="#contato" style="--d:.12s">
+            <span class="link-arrow__text" data-i18n="cta.quote">Solicitar orçamento</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal spotlight">
+            <span class="service-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+            <h3 class="service-card__title" data-i18n="services.websites.title">Websites</h3>
+            <p class="service-card__text" data-i18n="services.websites.text">Sites institucionais, landing pages, websites comerciais e páginas responsivas para apresentar o seu negócio e atrair novos clientes.</p>
+            <a class="btn btn--outline btn--sm service-card__cta" href="#contato" data-service="website">
+              <span data-i18n="cta.quote">Solicitar orçamento</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </article>
+
+          <article class="service-card reveal spotlight" style="--d:.08s">
+            <span class="service-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg></span>
+            <h3 class="service-card__title" data-i18n="services.systems.title">Sistemas Web</h3>
+            <p class="service-card__text" data-i18n="services.systems.text">Sistemas de gestão, dashboards, plataformas administrativas, agendamentos e aplicações empresariais para organizar a sua operação.</p>
+            <a class="btn btn--outline btn--sm service-card__cta" href="#contato" data-service="sistema-web">
+              <span data-i18n="cta.quote">Solicitar orçamento</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </article>
+
+          <article class="service-card reveal spotlight" style="--d:.16s">
+            <span class="service-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-workflow"/></svg></span>
+            <h3 class="service-card__title" data-i18n="services.automation.title">Automações e Integrações</h3>
+            <p class="service-card__text" data-i18n="services.automation.text">Integrações com APIs e bancos de dados e automatização de processos para reduzir tarefas manuais no dia a dia.</p>
+            <a class="btn btn--outline btn--sm service-card__cta" href="#contato" data-service="automacao">
+              <span data-i18n="cta.quote">Solicitar orçamento</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </article>
+
+          <article class="service-card reveal spotlight" style="--d:.24s">
+            <span class="service-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg></span>
+            <h3 class="service-card__title" data-i18n="services.custom.title">Soluções Personalizadas</h3>
+            <p class="service-card__text" data-i18n="services.custom.text">Aplicações desenvolvidas sob medida, de acordo com as necessidades específicas de cada negócio.</p>
+            <a class="btn btn--outline btn--sm service-card__cta" href="#contato" data-service="personalizado">
+              <span data-i18n="cta.quote">Solicitar orçamento</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           E. PROJETOS DESENVOLVIDOS
+           Conteúdo baseado nos projetos reais. Links: troque href="#" pela URL
+           pública de cada projeto e remova data-placeholder-link.
+           ========================================================= -->
+      <section class="panel" id="projetos" aria-labelledby="projects-title">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow reveal"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-i18n="projects.eyebrow">Portfólio</span></span>
+            <h2 class="section-title reveal" id="projects-title" style="--d:.06s" data-i18n="projects.title">Projetos desenvolvidos</h2>
+          </div>
+          <a class="link-arrow reveal" href="#contato" style="--d:.12s">
+            <span class="link-arrow__text" data-i18n="projects.cta">Quero um projeto assim</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+          </a>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Larica -->
+          <article class="project-card reveal spotlight">
+            <div class="project-card__media">
+              <img src="assets/images/projetos/larica.png" alt="Página inicial do Larica" data-i18n-attr="alt:projects.larica.alt" width="960" height="573" loading="lazy">
+              <span class="demo-tag" data-i18n="projects.larica.category">Website · Pedidos online</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Larica</h3>
+              <p class="project-card__text" data-i18n="projects.larica.problem">Website do food truck Larica, com cardápio e pedidos online para os clientes.</p>
+              <ul class="project-card__features">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="projects.larica.f1">Cardápio online com pedidos pelo site</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="projects.larica.f2">Página de acompanhamento do pedido</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="projects.larica.f3">Pedidos integrados ao painel de gestão</span></li>
+              </ul>
+              <div class="project-card__footer">
+                <ul class="chips" aria-label="Tecnologias" data-i18n-attr="aria-label:projects.techAria"><li>JavaScript</li><li>Supabase</li><li>Cloudflare Workers</li></ul>
+                <a class="icon-link" href="#" data-placeholder-link aria-label="Ver projeto Larica" data-i18n-attr="aria-label:projects.larica.link"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Larica Dashboard
+               Imagem provisória: substitua por um screenshot do painel (de preferência com dados de demonstração)
+               salvo em assets/images/projetos/larica-dashboard.png e atualize o src abaixo. -->
+          <article class="project-card reveal spotlight" style="--d:.08s">
+            <div class="project-card__media">
+              <img src="assets/images/projetos/larica-dashboard-placeholder.svg" alt="Imagem provisória do Larica Dashboard" data-i18n-attr="alt:projects.laricaDash.alt" width="960" height="573" loading="lazy">
+              <span class="demo-tag" data-i18n="projects.laricaDash.category">Sistema Web · Gestão</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">Larica Dashboard</h3>
+              <p class="project-card__text" data-i18n="projects.laricaDash.problem">Painel administrativo do Larica para acompanhar as vendas e controlar a operação do food truck.</p>
+              <ul class="project-card__features">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="projects.laricaDash.f1">Evolução das vendas, mais vendidos e mais rentáveis</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="projects.laricaDash.f2">Gestão de pedidos, produção, estoque e compras</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="projects.laricaDash.f3">Financeiro e relatórios diários em PDF</span></li>
+              </ul>
+              <div class="project-card__footer">
+                <ul class="chips" aria-label="Tecnologias" data-i18n-attr="aria-label:projects.techAria"><li>JavaScript</li><li>Supabase</li><li>CSS</li></ul>
+                <a class="icon-link" href="#" data-placeholder-link aria-label="Ver projeto Larica Dashboard" data-i18n-attr="aria-label:projects.laricaDash.link"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- CleanerApp 2.0 -->
+          <article class="project-card reveal spotlight" style="--d:.16s">
+            <div class="project-card__media">
+              <img src="assets/images/projetos/cleanerapp-2.png" alt="Página inicial do CleanerApp 2.0" data-i18n-attr="alt:projects.cleaner2.alt" width="960" height="573" loading="lazy">
+              <span class="demo-tag" data-i18n="projects.cleaner2.category">Website + Sistema · Reservas</span>
+            </div>
+            <div class="project-card__body">
+              <h3 class="project-card__title">CleanerApp 2.0</h3>
+              <p class="project-card__text" data-i18n="projects.cleaner2.problem">Website para uma empresa de limpeza na Irlanda, com reserva online de serviços e painel de gestão.</p>
+              <ul class="project-card__features">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="projects.cleaner2.f1">Reserva online em etapas: serviço, data e horário</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="projects.cleaner2.f2">Site bilíngue, em inglês e português</span></li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="projects.cleaner2.f3">Painel com reservas, calendário, clientes, equipe e relatórios</span></li>
+              </ul>
+              <div class="project-card__footer">
+                <ul class="chips" aria-label="Tecnologias" data-i18n-attr="aria-label:projects.techAria"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                <a class="icon-link" href="#" data-placeholder-link aria-label="Ver projeto CleanerApp 2.0" data-i18n-attr="aria-label:projects.cleaner2.link"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           F. SOLICITAÇÃO DE ORÇAMENTO
+           Formulário pronto para backend: configure QUOTE_FORM.endpoint em js/main.js.
+           ========================================================= -->
+      <section class="panel" id="contato" aria-labelledby="quote-title">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow reveal"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="quote.eyebrow">Orçamento</span></span>
+            <h2 class="section-title reveal" id="quote-title" style="--d:.06s" data-i18n="quote.title">Solicite um orçamento</h2>
+          </div>
+        </div>
+
+        <div class="quote">
+          <aside class="quote__info glass reveal">
+            <h3 class="quote__info-title" data-i18n="quote.how.title">Como funciona</h3>
+            <ol class="quote__steps">
+              <li>
+                <span class="quote__step-num">1</span>
+                <span><strong data-i18n="quote.how.s1.title">Conte sobre o projeto</strong><span data-i18n="quote.how.s1.text">Preencha o formulário com a sua necessidade.</span></span>
+              </li>
+              <li>
+                <span class="quote__step-num">2</span>
+                <span><strong data-i18n="quote.how.s2.title">Retorno por e-mail</strong><span data-i18n="quote.how.s2.text">Analiso a solicitação e entro em contato com você.</span></span>
+              </li>
+              <li>
+                <span class="quote__step-num">3</span>
+                <span><strong data-i18n="quote.how.s3.title">Proposta personalizada</strong><span data-i18n="quote.how.s3.text">Alinhamos escopo, prazo e investimento.</span></span>
+              </li>
+            </ol>
+            <p class="quote__note">
+              <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+              <span data-i18n="quote.note">Atendimento para Brasil, Irlanda e outros países.</span>
+            </p>
+          </aside>
+
+          <form class="quote__form glass reveal" id="quote-form" style="--d:.1s" novalidate>
+            <!-- Campo anti-spam (deve ficar vazio) -->
+            <div class="field field--trap" aria-hidden="true">
+              <label for="q-website">Website</label>
+              <input id="q-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="quote__grid">
+              <div class="field">
+                <label class="field__label" for="q-name" data-i18n="form.name">Nome</label>
+                <input class="field__input" id="q-name" name="name" type="text" autocomplete="name" required
+                       placeholder="Seu nome" data-i18n-attr="placeholder:form.namePh">
+                <p class="field__error" id="q-name-error"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="q-company"><span data-i18n="form.company">Empresa</span> <span class="field__optional" data-i18n="form.optional">(opcional)</span></label>
+                <input class="field__input" id="q-company" name="company" type="text" autocomplete="organization"
+                       placeholder="Nome da empresa" data-i18n-attr="placeholder:form.companyPh">
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="q-country" data-i18n="form.country">País</label>
+                <input class="field__input" id="q-country" name="country" type="text" autocomplete="country-name" list="q-country-list" required
+                       placeholder="Ex.: Brasil, Irlanda…" data-i18n-attr="placeholder:form.countryPh">
+                <datalist id="q-country-list">
+                  <option value="Brasil"></option>
+                  <option value="Irlanda"></option>
+                  <option value="Portugal"></option>
+                  <option value="Reino Unido"></option>
+                  <option value="Estados Unidos"></option>
+                </datalist>
+                <p class="field__error" id="q-country-error"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="q-email" data-i18n="form.email">E-mail</label>
+                <input class="field__input" id="q-email" name="email" type="email" autocomplete="email" required
+                       placeholder="voce@empresa.com" data-i18n-attr="placeholder:form.emailPh">
+                <p class="field__error" id="q-email-error"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="q-type" data-i18n="form.type">Tipo de projeto</label>
+                <div class="field__select">
+                  <select class="field__input" id="q-type" name="projectType" required>
+                    <option value="" data-i18n="form.select">Selecione</option>
+                    <option value="website" data-i18n="services.websites.title">Websites</option>
+                    <option value="sistema-web" data-i18n="services.systems.title">Sistemas Web</option>
+                    <option value="automacao" data-i18n="services.automation.title">Automações e Integrações</option>
+                    <option value="personalizado" data-i18n="services.custom.title">Soluções Personalizadas</option>
+                    <option value="nao-sei" data-i18n="form.typeUnsure">Ainda não sei</option>
+                  </select>
+                </div>
+                <p class="field__error" id="q-type-error"></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="q-deadline" data-i18n="form.deadline">Prazo desejado</label>
+                <div class="field__select">
+                  <select class="field__input" id="q-deadline" name="deadline" required>
+                    <option value="" data-i18n="form.select">Selecione</option>
+                    <option value="ate-1-mes" data-i18n="form.deadline1">Até 1 mês</option>
+                    <option value="1-3-meses" data-i18n="form.deadline2">De 1 a 3 meses</option>
+                    <option value="mais-3-meses" data-i18n="form.deadline3">Mais de 3 meses</option>
+                    <option value="flexivel" data-i18n="form.deadline4">Flexível / a definir</option>
+                  </select>
+                </div>
+                <p class="field__error" id="q-deadline-error"></p>
+              </div>
+
+              <div class="field field--full">
+                <label class="field__label" for="q-message" data-i18n="form.message">Descrição da necessidade</label>
+                <textarea class="field__input field__textarea" id="q-message" name="message" rows="5" required
+                          placeholder="Conte um pouco sobre o seu negócio e o que você precisa." data-i18n-attr="placeholder:form.messagePh"></textarea>
+                <p class="field__error" id="q-message-error"></p>
+              </div>
+            </div>
+
+            <div class="quote__actions">
+              <button class="btn btn--primary" type="submit">
+                <span data-i18n="form.submit">Enviar solicitação</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+              </button>
+              <p class="quote__status" id="quote-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           G. CHAMADA FINAL
+           ========================================================= -->
+      <section class="contact" id="cta" aria-labelledby="contact-title">
+        <div class="contact__card reveal">
+          <h2 class="contact__title" id="contact-title">
+            <span class="contact__kicker" data-i18n="cta.kicker">Vamos construir algo</span>
+            <span class="contact__highlight"><span data-i18n="cta.highlight">incrível juntos.</span> <span class="contact__wave" aria-hidden="true">👋</span></span>
+          </h2>
+
+          <p class="contact__text" data-i18n="cta.text">
+            Conte sobre a sua ideia e receba um orçamento personalizado, com atendimento direto do início ao fim.
+          </p>
+
+          <a class="btn btn--outline contact__cta" href="#contato">
+            <span data-i18n="cta.start">Comece seu projeto</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+          </a>
+
+          <div class="contact__channels">
+            <div class="contact__email">
+              <span class="contact__email-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+              <span>
+                <span class="contact__email-label">E-mail</span>
+                <!-- Substitua pelo e-mail real -->
+                <span class="contact__email-value" id="contact-email">seu-email@exemplo.com</span>
+              </span>
+              <button class="contact__copy" type="button" data-copy="#contact-email" aria-label="Copiar e-mail" data-i18n-attr="aria-label:a11y.copyEmail">
+                <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+              </button>
+            </div>
+            <ul class="socials socials--sm" aria-label="Redes sociais" data-i18n-attr="aria-label:a11y.socials">
+              <li><a class="social" href="#" data-placeholder-link aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+              <li><a class="social" href="#" data-placeholder-link aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+              <li><a class="social" href="#" data-placeholder-link aria-label="X (Twitter)"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></a></li>
+              <li><a class="social" href="#" data-placeholder-link aria-label="Site" data-i18n-attr="aria-label:a11y.website"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         H. RODAPÉ
+         ========================================================= -->
+    <footer class="footer">
+      <p class="footer__copy">© <span id="year">2026</span> João Victor · Digital Solutions &amp; Full Stack Development.</p>
+
+      <nav class="footer__nav" aria-label="Rodapé" data-i18n-attr="aria-label:a11y.footerNav">
+        <a href="#inicio" data-i18n="nav.home">Início</a>
+        <a href="#servicos" data-i18n="nav.services">Serviços</a>
+        <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+        <a href="#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="footer__end">
+        <ul class="socials socials--xs" aria-label="Redes sociais" data-i18n-attr="aria-label:a11y.socials">
+          <li><a class="social" href="#" data-placeholder-link aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a></li>
+          <li><a class="social" href="#" data-placeholder-link aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
+          <li><a class="social" href="#" data-placeholder-link aria-label="X (Twitter)"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></a></li>
+        </ul>
+        <a class="back-link" href="#inicio">
+          <span class="back-link__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></span>
+          <span data-i18n="footer.top">Voltar ao topo</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Botão flutuante voltar ao topo -->
+  <button class="to-top" id="to-top" type="button" aria-label="Voltar ao topo" data-i18n-attr="aria-label:footer.top">
+    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </button>
+
+  <!-- Avisos -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
